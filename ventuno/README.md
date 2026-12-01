@@ -16,7 +16,8 @@ dashboard, MQTT, GPS, YOLO/`greenongreen.py`, ExHSV, ByteTrack, sensitivity, `co
 git clone -b ventuno-hal https://github.com/yessiman81/OpenWeedLocator owl && cd owl
 # utils/ventuno_gpio.py déjà inclus
 # patch output_manager.py déjà appliqué
-pip install msgpack gpiozero        # gpiozero : seulement importé par input_manager.py, jamais instancié si controller_type = none
+pip install -r non_rpi_requirements.txt          # Ventuno / non-Pi : inclut msgpack (Bridge) et gpiozero
+pip install -r requirements-gog.txt              # optionnel : YOLO (Green-on-Green)
 ```
 Flasher `ventuno/mcu/ventuno_owl_io` sur le MCU (App Lab ou arduino-cli).
 
