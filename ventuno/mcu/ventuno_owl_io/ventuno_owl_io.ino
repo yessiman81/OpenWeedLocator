@@ -1,6 +1,6 @@
 // ventuno_owl_io.ino - Sketch MCU (STM32H5) pour OWL sur Ventuno Q, phase 1.
 // Expose au Linux (via Bridge / arduino-router) :
-//   owl_set(pin, state)  -> digitalWrite D0..D3
+//   owl_set(pin, state)  -> digitalWrite D0..D7 (D0-D3 caméra gauche, D4-D7 caméra droite)
 //   owl_all_off()        -> toutes les sorties OFF
 //   owl_ping()           -> true
 // Sécurité : une sortie restée ON plus de MAX_ON_MS est coupée par le MCU,
@@ -8,7 +8,7 @@
 // une pulvérisation continue, d'où une durée max plutôt qu'un heartbeat).
 #include <Arduino_RouterBridge.h>
 
-const int PINS[] = {D0, D1, D2, D3};
+const int PINS[] = {D0, D1, D2, D3, D4, D5, D6, D7};
 const int NPINS = sizeof(PINS) / sizeof(PINS[0]);
 const unsigned long MAX_ON_MS = 5000;   // à adapter (0 = désactivé)
 
