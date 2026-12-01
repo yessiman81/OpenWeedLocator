@@ -14,8 +14,19 @@ import platform
 
 logger = logging.getLogger(__name__)
 
+# --- VENTUNO HAL (début) --------------------------------------------------
+try:
+    from utils.ventuno_gpio import is_ventuno, VentunoRelay
+    VENTUNO = is_ventuno()
+except ImportError:
+    VENTUNO = False
+# --- VENTUNO HAL (fin) ----------------------------------------------------
+
 def get_platform_config() -> tuple[bool, Optional[Exception]]:
     """Determine platform and return testing status and lgpio error type"""
+    if VENTUNO:  # VENTUNO HAL : pas de gpiozero/lgpio, buzzer/LEDs Pi désactivés
+        logger.info("Ventuno Q détecté : relais via utils/ventuno_gpio.py")
+        return True, None
     system_platform = platform.platform().lower()
     is_raspberry_pi = 'rpi' in system_platform or 'aarch' in system_platform
 
@@ -432,7 +443,7 @@ class RelayControl:
         else:
             self.buzzer = TestBuzzer()
             for relay, board_pin in self.relay_dict.items():
-                self.relay_dict[relay] = TestRelay(board_pin)
+                self.relay_dict[relay] = VentunoRelay(relay, board_pin) if VENTUNO else TestRelay(board_pin)  # VENTUNO HAL
 
     def relay_on(self, relay_number, verbose=True):
         relay = self.relay_dict[relay_number]
