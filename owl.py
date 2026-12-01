@@ -121,7 +121,7 @@ class Owl:
             raise
 
         self.config.read(self._config_path)
-        self.config.read(Path(__file__).parent / 'config' / 'CONTROLLER.ini')
+        self.config.read(Path(__file__).parent / os.environ.get('OWL_CONTROLLER_INI', 'config/CONTROLLER.ini'))  # VENTUNO HAL : 1 fichier par caméra
         self.RPI_VERSION = get_rpi_version()
         self.logger.info(msg=f'Raspberry Pi version: {self.RPI_VERSION}')
 
@@ -1182,9 +1182,17 @@ class Owl:
 
         # Set up camera if no file input specified
         try:
+            # VENTUNO HAL : choix de la caméra par variable d'environnement (2 caméras = 2 instances).
+            # OWL_CAMERA_DEVICE=/dev/v4l/by-path/...-video-index0, 2 (-> /dev/video2) ou URL. Absent = comportement d'origine.
+            cam_dev = os.environ.get('OWL_CAMERA_DEVICE', '').strip()
+            if cam_dev.isdigit():
+                cam_dev = f'/dev/video{cam_dev}'
+            elif os.path.exists(cam_dev):
+                cam_dev = os.path.realpath(cam_dev)  # /dev/v4l/by-path/... -> /dev/videoN (V4L2)
+            cam_kwargs = {'src': cam_dev} if cam_dev else {}
             media_source = VideoStream(resolution=self.resolution,
                                        exp_compensation=self.exp_compensation,
-                                       camera_type=camera_type)
+                                       camera_type=camera_type, **cam_kwargs)
             media_source.start()
 
             self.frame_width = media_source.frame_width
@@ -1215,7 +1223,7 @@ class Owl:
     def start_streaming_server(self):
         """Initializes and starts the MJPEG streaming server in a background thread."""
         host = '0.0.0.0'
-        port = 8001
+        port = int(os.environ.get('OWL_STREAM_PORT', 8001))  # VENTUNO HAL : 8001 gauche, 8002 droite
         try:
             self.logger.info(f"Starting MJPEG streaming server on port {port}")
             server_address = (host, port)

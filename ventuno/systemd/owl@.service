@@ -1,0 +1,23 @@
+# Une instance OWL par caméra :  owl@left  et  owl@right
+#   sudo cp ventuno/systemd/owl@.service /etc/systemd/system/
+#   (adapter User / WorkingDirectory / chemin du venv ci-dessous)
+#   sudo systemctl daemon-reload && sudo systemctl enable --now owl@left owl@right
+#   journalctl -u owl@left -f
+[Unit]
+Description=OpenWeedLocator - camera %i (Ventuno Q)
+After=network-online.target arduino-router.service mosquitto.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=owl
+WorkingDirectory=/home/owl/owl
+EnvironmentFile=/home/owl/owl/ventuno/instances/%i.env
+# Refuse de démarrer si un contrôle bloquant échoue (caméra, MCU, stockage, config)
+ExecStartPre=/home/owl/.virtualenvs/owl/bin/python ventuno/preflight.py --env ventuno/instances/%i.env
+ExecStart=/home/owl/.virtualenvs/owl/bin/python owl.py --config ${OWL_CONFIG}
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
