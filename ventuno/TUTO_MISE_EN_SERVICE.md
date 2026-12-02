@@ -215,6 +215,11 @@ notre sketch `ventuno/mcu/ventuno_owl_io/ventuno_owl_io.ino`.
 6. ⚠️ À vérifier sur ta carte : que le sketch reste actif quand l'App est arrêtée et après un
    redémarrage. Si App Lab propose une option de démarrage automatique de l'App, active-la.
 
+Au démarrage du sketch, **la ligne du haut de la matrice LED s'allume 0,5 s** : c'est le
+signe que le sketch tourne. Si rien ne s'allume alors que la suite fonctionne, la matrice du
+Ventuno n'utilise pas la même bibliothèque que l'UNO Q : les sorties D0–D7 restent utilisables,
+et seule la fonction `matrixShow()` du sketch sera à adapter.
+
 Vérification depuis le terminal SSH :
 ```bash
 OWL_HAL=ventuno python - <<'EOF'
@@ -235,6 +240,8 @@ EOF
 OWL_HAL=ventuno python -m utils.ventuno_gpio
 ```
 → chenillard D0→D3 (3 tours), puis 10 impulsions de 150 ms sur D0.
+Sur la matrice LED, la LED n° 1 de la ligne du haut s'allume avec D0, la n° 2 avec D1, etc.
+(D4–D7 → LED n° 5 à 8). On peut donc faire ce test sans câbler de LEDs.
 À l'oscilloscope : des impulsions d'environ 150 ms, avec un début régulier (gigue inférieure à 5 ms).
 
 Test de sécurité : pendant une impulsion, tape `Ctrl+C` → toutes les sorties doivent s'éteindre.
@@ -243,7 +250,7 @@ Sinon, le microcontrôleur les coupe tout seul au bout de 5 s.
 ### ✅ Validation C
 - [ ] `pip install` s'est terminé sans erreur
 - [ ] `owl_ping -> True`
-- [ ] chenillard visible sur les 4 LEDs
+- [ ] chenillard visible sur les 4 LEDs, et sur les 4 premières LEDs du haut de la matrice
 - [ ] impulsions d'environ 150 ms à l'oscilloscope
 
 ---
