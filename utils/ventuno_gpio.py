@@ -28,8 +28,13 @@ Autres variables :
     OWL_VENTUNO_SOCKET=/var/run/arduino-router.sock
     OWL_VENTUNO_ACTIVE_LOW=0     1 = logique inversée (cartes relais actives bas)
 
-Évolution prévue : un backend "can" (ECU1 voies 1-30, ECU2 voies 31-60)
-implémentera la même interface on()/off() -> aucune modification d'OWL.
+Évolution prévue : un backend "can" implémentera la même interface on()/off()
+-> aucune modification d'OWL. Rampe de 3 m, 60 voies de 50 mm, 3 ECU de 20 voies :
+    ECU1 voies 1-20, ECU2 voies 21-40, ECU3 voies 41-60.
+Les 2 caméras (1,5 m = 30 voies chacune) ne s'alignent pas sur les ECU :
+la caméra gauche pilote ECU1 + voies 21-30 d'ECU2, la droite voies 31-40
+d'ECU2 + ECU3. La correspondance voie -> (ECU, canal) doit donc se faire dans
+ce backend, pas dans OWL.
 """
 
 from __future__ import annotations

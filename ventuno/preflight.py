@@ -219,8 +219,14 @@ def check_camera(r: Report, env: dict, cfg):
                "nœud interne (camss/venus), pas l'AR0234",
                "ls -l /dev/v4l/by-id/  puis OWL_CAMERA_DEVICE=/dev/v4l/by-id/usb-...-video-index0")
         return None
-    real = f"/dev/video{dev}" if dev.isdigit() else os.path.realpath(dev)
-    if not os.path.exists(real):
+    # Même règle que owl.py : numéro -> /dev/videoN, chemin existant -> résolu, sinon (URL) tel quel.
+    if dev.isdigit():
+        real = f"/dev/video{dev}"
+    elif "://" in dev:
+        real = dev
+    else:
+        real = os.path.realpath(dev)
+    if "://" not in real and not os.path.exists(real):
         r.fail(f"{dev} introuvable (caméra débranchée ?)", "ls -l /dev/v4l/by-id/ ; v4l2-ctl --list-devices")
         return None
     if real.startswith("/dev/video"):
