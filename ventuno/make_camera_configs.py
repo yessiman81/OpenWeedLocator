@@ -40,6 +40,7 @@ def main():
     ap.add_argument("--width", type=int, help="resolution_width (ex. 1920 pour AR0234)")
     ap.add_argument("--height", type=int, help="resolution_height (ex. 1200 pour AR0234)")
     ap.add_argument("--save-dir", help="save_directory absolu (point de montage)")
+    ap.add_argument("--log-fps", action="store_true", help="affiche les images/s dans le terminal (log_fps = True)")
     ap.add_argument("--broker", default="localhost", help="broker_ip MQTT (défaut localhost)")
     args = ap.parse_args()
 
@@ -62,6 +63,8 @@ def main():
             t = override(t, "Camera", "resolution_width", args.width)
         if args.height:
             t = override(t, "Camera", "resolution_height", args.height)
+        if args.log_fps:
+            t = override(t, "DataCollection", "log_fps", "True")
         if args.save_dir:
             t = override(t, "DataCollection", "save_directory", args.save_dir)
         header = (f"# GÉNÉRÉ par ventuno/make_camera_configs.py depuis GENERAL_CONFIG.ini - caméra {side}.\n"
