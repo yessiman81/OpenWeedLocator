@@ -216,9 +216,8 @@ notre sketch `ventuno/mcu/ventuno_owl_io/ventuno_owl_io.ino`.
    redémarrage. Si App Lab propose une option de démarrage automatique de l'App, active-la.
 
 Au démarrage du sketch, **la ligne du haut de la matrice LED s'allume 0,5 s** : c'est le
-signe que le sketch tourne. Si rien ne s'allume alors que la suite fonctionne, la matrice du
-Ventuno n'utilise pas la même bibliothèque que l'UNO Q : les sorties D0–D7 restent utilisables,
-et seule la fonction `matrixShow()` du sketch sera à adapter.
+signe que le sketch tourne (bibliothèque `Arduino_LED_Matrix`, matrice 8×13, voir le guide
+Arduino « VENTUNO Q LED Matrix Guide »). Pour régler la luminosité, modifie `MATRIX_ON` (1 à 7).
 
 Vérification depuis le terminal SSH :
 ```bash

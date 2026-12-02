@@ -24,7 +24,9 @@
   #define HAS_MATRIX 0
 #endif
 
-const int MATRIX_ROWS = 8;        // à adapter si la matrice du Ventuno a une autre taille
+// Matrice 8x13 pilotée par le STM32H5 (doc Arduino "VENTUNO Q LED Matrix Guide").
+// Une seule couleur : on ne règle que la luminosité (setGrayscaleBits(3) -> 0..7).
+const int MATRIX_ROWS = 8;
 const int MATRIX_COLS = 13;
 const int MATRIX_TOP_ROW = 0;     // ligne utilisée : 0 = en haut
 const uint8_t MATRIX_ON = 7;      // intensité max avec setGrayscaleBits(3)
@@ -43,8 +45,7 @@ const unsigned long MAX_ON_MS = 5000;   // à adapter (0 = désactivé)
 volatile unsigned long onSince[NPINS] = {0};
 volatile bool isOn[NPINS] = {false};
 
-// Seule fonction à adapter si l'API de la matrice du Ventuno diffère
-// (ex. matrice couleur : remplacer MATRIX_ON par la couleur verte).
+// Dessine la ligne du haut : LED i allumée <=> sortie i active.
 void matrixShow() {
 #if HAS_MATRIX
   for (int i = 0; i < MATRIX_ROWS * MATRIX_COLS; i++) frame[i] = 0;
