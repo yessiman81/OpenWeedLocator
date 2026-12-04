@@ -1,0 +1,1 @@
+Adaptation communautaire non officielle d'[OpenWeedLocator](https://github.com/geezacoleman/OpenWeedLocator) (© Guy Coleman et contributeurs, licence MIT) pour Arduino VENTUNO Q · [Code](https://github.com/yessiman81/OpenWeedLocator/tree/ventuno-hal) · [Issues](https://github.com/yessiman81/OpenWeedLocator/issues)

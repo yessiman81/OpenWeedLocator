@@ -1,0 +1,43 @@
+# VENTUNO HAL : publie ventuno/wiki/ dans le wiki GitHub du dépôt.
+# Les pages du wiki sont écrites dans ventuno/wiki/ (versionnées avec le code) :
+# toute modification faite directement dans l'interface du wiki sera écrasée
+# par la page du même nom au prochain push.
+name: Ventuno - publier le wiki
+
+on:
+  push:
+    branches: [ventuno-hal]
+    paths:
+      - 'ventuno/wiki/**'
+      - '.github/workflows/ventuno-wiki.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ventuno-wiki
+  cancel-in-progress: false
+
+jobs:
+  wiki:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Copier ventuno/wiki vers le wiki
+        env:
+          TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          git clone "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.wiki.git" /tmp/wiki
+          cp ventuno/wiki/*.md /tmp/wiki/
+          cd /tmp/wiki
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "Wiki déjà à jour."
+            exit 0
+          fi
+          git commit -m "Wiki : synchronisation depuis ${GITHUB_SHA::7}"
+          git push

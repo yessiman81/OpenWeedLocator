@@ -1,6 +1,7 @@
 # OWL v3.0.0 → Ventuno Q : couche matérielle (phase 1, 2 caméras)
 
 > **Première mise en service : suivre [TUTO_MISE_EN_SERVICE.md](TUTO_MISE_EN_SERVICE.md).**
+> Documentation complète : [wiki du dépôt](https://github.com/yessiman81/OpenWeedLocator/wiki) (sources dans [`wiki/`](wiki/)).
 
 ## Principe
 Une instance OWL par caméra, comme deux OWL sur une rampe :
