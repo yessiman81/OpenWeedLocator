@@ -25,6 +25,8 @@ Les images/s se mesurent avec **les deux caméras actives en même temps**, pas 
 
 ### La rampe
 
+<p align="center"><img src="images/architecture-systeme.png" alt="Architecture système cible : Ventuno Q relié par CAN 500 kbit/s à 3 ECU de 20 voies" width="400"></p>
+
 - Largeur : **3 m**, **60 voies** de 50 mm.
 - **3 ECU STM32G0 de 20 voies** : ECU1 = voies 1–20, ECU2 = voies 21–40, ECU3 = voies 41–60.
 - Chaque caméra couvre 1,5 m, soit **30 voies**. Chaque instance OWL passera de `relay_num = 4` à `relay_num = 30`.
@@ -43,11 +45,11 @@ Cette correspondance se fait **dans le backend `can`** (ou dans le sketch du STM
 ### Le chemin des commandes
 
 ```
-OWL → VentunoRelay.on() → Bridge RPC → STM32H5 ──CAN-FD──► ECU1 / ECU2 / ECU3 (STM32G0)
+OWL → VentunoRelay.on() → Bridge RPC → STM32H5 ──CAN 500 kbit/s──► ECU1 / ECU2 / ECU3 (STM32G0)
        (inchangé)          (inchangé)    (sketch : trames CAN au lieu de digitalWrite)
 ```
 
 Points à vérifier avant de démarrer :
 - présence d'un transceiver CAN sur la carte, sinon module externe sur le connecteur UNO ;
-- débit CAN et format des trames attendus par les ECU ;
+- format des trames attendu par les ECU (le bus est prévu à 500 kbit/s) ;
 - sécurité équivalente à `MAX_ON_MS` côté ECU (coupure si plus de trame reçue).

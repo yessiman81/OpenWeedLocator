@@ -29,21 +29,17 @@ Au total, **3 fichiers d'OWL sont touchés, pour environ 25 lignes**, et tout le
 
 ## Le matériel visé
 
-```
-          Rampe de 3 m — 60 voies de 50 mm
- ├──────── caméra gauche 1,5 m ────────┼──────── caméra droite 1,5 m ────────┤
-   AR0234 USB3  →  owl@left (D0–D3)       AR0234 USB3  →  owl@right (D4–D7)
-                         \                       /
-                          Arduino VENTUNO Q (Ubuntu + NPU Hexagon)
-                                     │  Bridge RPC
-                                  STM32H5  ──(phase 3 : CAN)──►  ECU1 · ECU2 · ECU3
-```
+<p align="center">
+  <img src="images/architecture-systeme.png" alt="Architecture système : 2 caméras AR0234 en USB 3.0 vers le Ventuno Q (OpenWeedLocator + GPS RTK), puis bus CAN 500 kbit/s vers 3 ECU de 20 voies, chacun pilotant 20 buses sur 1 m de rampe" width="400">
+</p>
+
+<p align="center"><em>Architecture cible (phase 3). En phase 1, le CAN est remplacé par les sorties de test D0–D7 du VENTUNO Q.</em></p>
 
 - **Calculateur** : Arduino VENTUNO Q (Linux ARM64, NPU Qualcomm Hexagon)
 - **Caméras** : 2 × Arducam AR0234 USB3, chacune couvrant 1,5 m
 - **GPS** : récepteur RTK (série ou TCP)
 - **Sorties de test (phase 1)** : LEDs, relais optocouplés, oscilloscope sur D0–D7
-- **Pulvérisation (phase 3)** : 3 ECU STM32G0 de 20 voies chacun, reliés en CAN
+- **Pulvérisation (phase 3)** : 3 ECU STM32G0 de 20 voies chacun (ECU1 : 0–1 m, ECU2 : 1–2 m, ECU3 : 2–3 m), reliés par un bus CAN à 500 kbit/s
 
 ## Par où commencer ?
 
